@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سُفرة — مطبخ مصري في حوش قديم، وسط البلد</title>
+<meta name="description" content="سُفرة: مطبخ مصري في حوش قديم في وسط البلد. المنيو بالأسعار، طلب على الترابيزة أو تيك أواي، وحجز ترابيزة من غير مكالمات.">
+<meta name="theme-color" content="#120f0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120f0b'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23dfa63e' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23dfa63e'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Lalezar';src:url('fonts/Lalezar-arabic-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lalezar';src:url('fonts/Lalezar-latin-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai-arabic-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai-latin-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai-latin-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --bg:#120f0b;
+  --bg2:#1a1510;
+  --card:#211a14;
+  --line:#392e24;
+  --cream:#f6ecdb;
+  --muted:#b3a28a;
+  --brass:#dfa63e;
+  --clay:#b9552f;
+  --r:18px;
+  --pad:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id],#top{scroll-margin-top:72px}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:'Almarai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;font-family:'Lalezar',system-ui,sans-serif;font-weight:400;line-height:1.3}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 var(--pad)}
+.display{font-family:'Lalezar',sans-serif}
+.ph{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-family:inherit;font-size:1rem;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brass);color:#1a1206}
+.btn-primary:hover{background:#e8b558}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(246,236,219,.28);color:var(--cream)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ===== شريط فوق ===== */
+.bar{position:sticky;top:0;z-index:40;background:rgba(18,15,11,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(57,46,36,.7)}
+.bar-in{display:flex;align-items:center;gap:12px;height:60px}
+.bar .brand{font-family:'Lalezar';font-size:1.5rem;text-decoration:none;letter-spacing:.5px;margin-inline-end:auto;line-height:1}
+.bar .brand small{display:block;font-family:'Almarai';font-size:.68rem;color:var(--muted);letter-spacing:0;margin-top:2px}
+.bar .mini{font-size:.85rem;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.bar .mini.on{background:var(--brass);border-color:var(--brass);color:#1a1206;font-weight:700}
+
+/* ===== المشهد ===== */
+.stage-wrap{position:relative;height:340vh;--p:0;--wall:0;--floor:0;--lamp:0}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 62% 18%,#2a2017 0%,#16120d 55%,#0d0b08 100%)}
+.room{position:absolute;inset:0;transform:scale(calc(1 + var(--p)*.1));transform-origin:50% 62%}
+.wall{position:absolute;inset:-6% -12% 38% -12%;opacity:calc(.4 + var(--wall)*.6);
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.38) 0 2px,transparent 2px 34px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 78px),
+    linear-gradient(180deg,#4a382a,#2c2017 78%,#1b130e);
+  box-shadow:inset 0 -60px 80px -40px #000;
+}
+.floor{position:absolute;inset:46% -45% -30% -45%;transform:perspective(620px) rotateX(63deg);transform-origin:50% 0;opacity:calc(.62 + var(--floor)*.38);
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 1px,transparent 1px 62px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 62px),
+    radial-gradient(80% 70% at 50% 0%,#5d442d,#31241a 70%,#1d150f);
+}
+.tables{position:absolute;inset:0}
+.t{position:absolute;border-radius:50%;opacity:0;
+  background:radial-gradient(60% 60% at 40% 35%,#6b4a2f,#3f2b1b 70%,#2a1c12);
+  box-shadow:0 14px 26px -12px rgba(0,0,0,.9),inset 0 2px 0 rgba(223,166,62,.18);
+}
+.t::after{content:"";position:absolute;inset:auto 50% -10px auto;width:6px;height:14px;transform:translateX(50%);background:#2b1d12;border-radius:2px}
+.t1{width:30%;height:11%;left:12%;top:60%}
+.t2{width:38%;height:14%;left:31%;top:70%}
+.t3{width:24%;height:9%;left:64%;top:63%}
+.lamps{position:absolute;inset:0}
+.lamp{position:absolute;top:0;width:2px;background:linear-gradient(180deg,rgba(223,166,62,.05),rgba(223,166,62,.5));opacity:0}
+.lamp::after{content:"";position:absolute;left:50%;bottom:-11px;width:34px;height:22px;transform:translateX(-50%);border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 20%,#ffd88a,#b8811f 70%,#6d4a11);box-shadow:0 0 40px 14px rgba(255,193,94,.35)}
+.lamp.l1{left:24%;height:26%}
+.lamp.l2{left:52%;height:20%}
+.lamp.l3{left:78%;height:30%}
+.glow{position:absolute;inset:0;pointer-events:none;opacity:calc(.16 + var(--lamp)*.84);
+  background:radial-gradient(46% 34% at 52% 24%,rgba(255,196,110,.28),transparent 70%),radial-gradient(60% 40% at 50% 78%,rgba(255,170,80,.14),transparent 75%);
+}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,transparent 26%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.9))}
+.cap{position:absolute;inset:0;display:flex;align-items:center;padding:64px var(--pad) 90px;opacity:0;will-change:opacity,transform}
+.cap .inner{width:100%;max-width:560px;margin:0 auto}
+.cap h1{font-size:clamp(3rem,15vw,4.6rem);letter-spacing:1px;line-height:1}
+.cap h1 span{color:var(--brass)}
+.cap .kicker{font-size:.85rem;letter-spacing:.22em;color:var(--brass);margin-bottom:12px}
+.cap p{color:#e6d9c3;font-size:1.02rem;margin-top:14px;max-width:34ch}
+.cap h2{font-size:clamp(1.7rem,7vw,2.4rem);margin-bottom:10px}
+.cap .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.scroll-hint{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);font-size:.72rem;color:rgba(246,236,219,.5);letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{display:block;width:1px;height:26px;background:linear-gradient(180deg,rgba(246,236,219,.6),transparent)}
+
+/* ===== عناوين الأقسام ===== */
+section{padding:54px 0}
+.sec-head{max-width:520px;margin-bottom:26px}
+.sec-head .kicker{font-size:.8rem;letter-spacing:.2em;color:var(--brass);margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.8rem,7.4vw,2.4rem)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:.98rem}
+
+/* ===== المنيو ===== */
+.group{margin-top:38px}
+.group:first-of-type{margin-top:0}
+.g-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.g-head h3{font-size:2rem;line-height:1}
+.g-head .time{font-size:.78rem;color:var(--brass);border:1px solid rgba(223,166,62,.35);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.photo{border-radius:var(--r);overflow:hidden;margin-bottom:6px;background:var(--card);position:relative}
+.photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.96)}
+.photo .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(18,15,11,.82);color:var(--cream);font-size:.78rem;padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.items{display:grid}
+.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .txt{min-width:0}
+.item .nm{font-weight:700;font-size:1rem;display:block}
+.item .ds{font-size:.83rem;color:var(--muted);line-height:1.6;display:block;margin-top:2px}
+.item .pr{font-weight:700;color:var(--brass);white-space:nowrap;font-size:1rem}
+.item .pr small{font-size:.72rem;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.add{width:36px;height:36px;border-radius:50%;border:1px solid rgba(223,166,62,.5);background:rgba(223,166,62,.08);color:var(--brass);font-size:1.25rem;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;transition:background .15s ease,transform .15s ease}
+.add:hover{background:rgba(223,166,62,.2)}
+.add:active{transform:scale(.92)}
+.add.done{background:var(--brass);color:#1a1206;border-color:var(--brass)}
+.menu-note{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:24px;font-size:.87rem;color:var(--muted)}
+.menu-note b{color:var(--cream);font-weight:700}
+
+/* ===== كارت الباركود ===== */
+.qr-sec{background:linear-gradient(180deg,#17120d,#120f0b)}
+.qr-card{background:#f6ecdb;color:#1a1206;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
+.qr-card .nm{font-family:'Lalezar';font-size:2.4rem;line-height:1}
+.qr-card .sb{font-size:.82rem;color:#7a6a52;letter-spacing:.06em;margin-top:4px}
+.qr-box{width:196px;height:196px;margin:18px auto;background:#fff;border-radius:14px;display:grid;place-items:center;padding:8px}
+.qr-box canvas,.qr-box img,.qr-box svg{width:100%;height:100%;display:block}
+.qr-card .hint{font-size:.9rem;color:#4a3d2b;max-width:24ch;margin:0 auto}
+.qr-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+
+/* ===== المكان ===== */
+.visit-grid{display:grid;gap:14px;margin-top:8px}
+.info{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.info h4{font-size:.78rem;letter-spacing:.16em;color:var(--brass);font-family:'Almarai';font-weight:700;margin-bottom:10px}
+.info p{font-size:.96rem;color:#ddd0bb}
+.hours-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(57,46,36,.7);font-size:.95rem}
+.hours-row:last-child{border-bottom:0}
+.hours-row span:last-child{color:var(--muted);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ===== فوتر ===== */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;font-size:.85rem;color:var(--muted)}
+footer .fbrand{font-family:'Lalezar';font-size:1.6rem;color:var(--cream);margin-bottom:8px}
+footer a{color:var(--cream)}
+.demo{border:1px dashed #4a3c2c;border-radius:12px;padding:12px 14px;margin-top:18px;color:#a08f76;font-size:.8rem;line-height:1.7}
+
+/* ===== شريط الطلب ===== */
+.bar-order{position:fixed;inset:auto 0 0 0;z-index:45;padding:0 var(--pad) calc(56px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.bar-order.on{transform:none;pointer-events:auto}
+.bar-order .pill{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#221a13;border:1px solid #4a3a28;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 20px 40px -18px #000}
+.bar-order .sum{flex:1;min-width:0;font-size:.85rem;color:var(--muted);line-height:1.4}
+.bar-order .sum b{display:block;color:var(--cream);font-size:1rem}
+.bar-order .go{background:var(--brass);color:#1a1206;border:0;border-radius:12px;padding:12px 18px;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.bar-order .book2{background:transparent;border:1px solid #4a3a28;color:var(--cream);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:.9rem;cursor:pointer}
+
+/* ===== الشيت ===== */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:60;background:#1a1510;border-top-left-radius:24px;border-top-right-radius:24px;max-height:92svh;overflow-y:auto;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:10px var(--pad) calc(84px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.sheet.open{transform:none}
+.sheet .grab{width:44px;height:4px;border-radius:99px;background:#4a3a28;margin:4px auto 12px}
+.tabs{display:flex;gap:6px;background:#120f0b;border:1px solid var(--line);padding:5px;border-radius:999px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brass);color:#1a1206}
+.pane{display:none}
+.pane.on{display:block}
+.sheet h3{font-size:1.35rem;margin-bottom:6px}
+.sheet .sub{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .ln{font-size:.95rem}
+.line .ln small{display:block;color:var(--muted);font-size:.78rem}
+.line .rt{display:flex;align-items:center;gap:10px}
+.qty{display:flex;align-items:center;gap:8px;background:#120f0b;border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--cream);font-size:1.1rem;cursor:pointer;font-family:inherit;line-height:1}
+.qty span{min-width:18px;text-align:center;font-size:.9rem;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;font-size:1rem}
+.total b{font-size:1.3rem;color:var(--brass)}
+.empty{text-align:center;color:var(--muted);font-size:.92rem;padding:24px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#120f0b;border:1px solid var(--line);padding:5px;border-radius:14px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:block;text-align:center;padding:10px;border-radius:10px;font-size:.9rem;color:var(--muted)}
+.seg input:checked + span{background:var(--clay);color:#fff;font-weight:700}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font-size:.82rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#120f0b;color:var(--cream);font-family:inherit;font-size:1rem}
+.field textarea{min-height:70px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(223,166,62,.6);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.send{width:100%;margin-top:16px;background:#25d366;color:#08240f;border:0;border-radius:14px;padding:16px;font-family:inherit;font-weight:700;font-size:1.02rem;cursor:pointer}
+.send:active{transform:scale(.99)}
+.fine{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center;line-height:1.6}
+.err{color:#ff9b8a;font-size:.85rem;margin-top:10px;min-height:0}
+.after{display:none;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:#bdf0cd;border-radius:12px;padding:12px;font-size:.88rem;margin-top:12px}
+.after.on{display:block}
+
+@media(min-width:700px){
+  .cap p{font-size:1.1rem}
+  .visit-grid{grid-template-columns:1fr 1fr}
+  .qr-card{padding:34px 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-wrap{height:auto}
+  .stage{position:static;height:auto;min-height:96svh;padding:14vh 0 8vh;display:flex;align-items:center}
+  .cap{position:static;opacity:1!important;transform:none!important;padding:24px var(--pad)}
+  .room{opacity:.85}
+  .t,.lamp{opacity:1!important}
+  .scroll-hint{display:none}
+}
+@media print{
+  .bar,.bar-order,.backdrop,.sheet,.stage-wrap,.menu-sec,.visit-sec,footer,.qr-sec .print-hide{display:none!important}
+  body{background:#fff;color:#000}
+  .qr-sec{padding:0}
+  .qr-card{box-shadow:none;border:2px dashed #b9a882;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top">سُفرة<small>مطبخ مصري · وسط البلد</small></a>
+    <a class="mini" href="#menu">المنيو</a>
+    <button class="mini" id="topBook" type="button">احجز</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- المشهد -->
+  <section class="stage-wrap" id="hall" aria-label="الحوش">
+    <div class="stage">
+      <div class="room" aria-hidden="true">
+        <div class="wall"></div>
+        <div class="floor"></div>
+        <div class="tables"><span class="t t1"></span><span class="t t2"></span><span class="t t3"></span></div>
+        <div class="lamps"><span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span></div>
+        <div class="glow"></div>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="cap" id="cap0">
+        <div class="inner">
+          <div class="kicker">مفتوح كل يوم ٩ الصبح – ٢ بعد نص الليل</div>
+          <h1>سُفرة<span>.</span></h1>
+          <p>حوش قديم في وسط البلد، تسع ترابيزات، ومطبخ مفتوح على القاعدة. بنطبخ فطار وغدا وعشا، والأسعار مكتوبة على المنيو.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#menu">شوف المنيو والأسعار</a>
+            <button class="btn btn-ghost" id="heroBook" type="button">احجز ترابيزة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cap" id="cap1">
+        <div class="inner">
+          <h2>الأرض والحيطة</h2>
+          <p>بلاط حلب بنقشته في الأرض، وحيطة طوب سايبينها على حالها. مفيش رخام ولا جبس.</p>
+        </div>
+      </div>
+
+      <div class="cap" id="cap2">
+        <div class="inner">
+          <h2>تسع ترابيزات</h2>
+          <p>كل ترابيزة بتقعد أربعة، والمسافة بينهم تخليك تسمع اللي معاك، مش اللي جنبك.</p>
+        </div>
+      </div>
+
+      <div class="cap" id="cap3">
+        <div class="inner">
+          <h2>فوانيس النحاس</h2>
+          <p>بتولّع واحدة ورا التانية مع المغرب، والنور بيوطى شوية كل ما الوقت يتأخر.</p>
+          <div class="cta"><a class="btn btn-primary" href="#menu">يلا نشوف المنيو</a></div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span>انزل</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- المنيو -->
+  <section id="menu" class="menu-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">المنيو والأسعار</div>
+        <h2>اللي بيتطبخ النهاردة</h2>
+        <p>بنشتري الصبح وبنطبخ اللي وصل، فالمنيو بيتغيّر شوية كل يوم. الأسعار بالجنيه، والخدمة ١٢٪.</p>
+      </div>
+
+      <div class="group">
+        <div class="photo">
+          <img src="img/foul.webp" width="1000" height="562" alt="سفرة فطار: حمص وبابا غنوج ومحمرة وعيش بلدي" loading="lazy">
+          <span class="tag">فطار لحد ١٢ الضهر</span>
+        </div>
+        <div class="g-head"><h3>الفطار</h3><span class="time">٩ ص – ١٢ م</span></div>
+        <div class="items">
+          <div class="item" data-name="فول بالزيت الحار" data-price="45">
+            <span class="txt"><span class="nm">فول بالزيت الحار</span><span class="ds">فول بلدي على نار هادية من الفجر</span></span>
+            <span class="pr">٤٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف فول بالزيت الحار">+</button>
+          </div>
+          <div class="item" data-name="طعمية (٤ قطع)" data-price="35">
+            <span class="txt"><span class="nm">طعمية — ٤ قطع</span><span class="ds">بتتحط في الزيت أول ما تطلبها، خد ٧ دقايق</span></span>
+            <span class="pr">٣٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف طعمية">+</button>
+          </div>
+          <div class="item" data-name="شكشوكة بالبيض" data-price="55">
+            <span class="txt"><span class="nm">شكشوكة بالبيض</span><span class="ds">طماطم وكمون وشطة بلدي</span></span>
+            <span class="pr">٥٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف شكشوكة">+</button>
+          </div>
+          <div class="item" data-name="بيض بالبسطرمة" data-price="65">
+            <span class="txt"><span class="nm">بيض بالبسطرمة</span><span class="ds">بسطرمة مقطعة رقيق على الطاسة</span></span>
+            <span class="pr">٦٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف بيض بالبسطرمة">+</button>
+          </div>
+          <div class="item" data-name="جبنة قديمة بالطماطم" data-price="50">
+            <span class="txt"><span class="nm">جبنة قديمة بالطماطم</span><span class="ds">بتسيح على الطاسة، ومعاها عيش</span></span>
+            <span class="pr">٥٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف جبنة قديمة">+</button>
+          </div>
+          <div class="item" data-name="شاي بالنعناع" data-price="20">
+            <span class="txt"><span class="nm">شاي بالنعناع</span><span class="ds">نعناع طازة وكوباية كبيرة</span></span>
+            <span class="pr">٢٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف شاي بالنعناع">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="photo">
+          <img src="img/koshary.webp" width="1000" height="562" alt="طبق مشويات مع رز وعيش وسلطة وشاي" loading="lazy">
+          <span class="tag">غدا من ١ لـ ٥</span>
+        </div>
+        <div class="g-head"><h3>الغدا</h3><span class="time">١ م – ٥ م</span></div>
+        <div class="items">
+          <div class="item" data-name="ملوخية بالدجاج" data-price="75">
+            <span class="txt"><span class="nm">ملوخية بالدجاج</span><span class="ds">ملوخية مفرومة على الطريقة البلدي، ورز</span></span>
+            <span class="pr">٧٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف ملوخية بالدجاج">+</button>
+          </div>
+          <div class="item" data-name="بامية باللحمة" data-price="95">
+            <span class="txt"><span class="nm">بامية باللحمة</span><span class="ds">بامية صحيحة وطشة تقيلة</span></span>
+            <span class="pr">٩٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف بامية باللحمة">+</button>
+          </div>
+          <div class="item" data-name="كباب حلة" data-price="140">
+            <span class="txt"><span class="nm">كباب حلة</span><span class="ds">لحمة بتستوي على نار هادية ساعتين</span></span>
+            <span class="pr">١٤٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف كباب حلة">+</button>
+          </div>
+          <div class="item" data-name="سمك بلطي مشوي" data-price="130">
+            <span class="txt"><span class="nm">سمك بلطي مشوي</span><span class="ds">من السوق الصبح، على الفحم</span></span>
+            <span class="pr">١٣٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف سمك بلطي">+</button>
+          </div>
+          <div class="item" data-name="رز معمر" data-price="65">
+            <span class="txt"><span class="nm">رز معمر</span><span class="ds">باللبن والسمنة، من الفرن</span></span>
+            <span class="pr">٦٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف رز معمر">+</button>
+          </div>
+          <div class="item" data-name="سلطة بلدي" data-price="35">
+            <span class="txt"><span class="nm">سلطة بلدي</span><span class="ds">طماطم وخيار وبصل وليمون</span></span>
+            <span class="pr">٣٥<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف سلطة بلدي">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="g-head"><h3>العشا</h3><span class="time">٨ م – ٢ ص</span></div>
+        <div class="items">
+          <div class="item" data-name="فطير مشلتت" data-price="120">
+            <span class="txt"><span class="nm">فطير مشلتت</span><span class="ds">بيتعمل على الطلب، استنى ربع ساعة</span></span>
+            <span class="pr">١٢٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف فطير مشلتت">+</button>
+          </div>
+          <div class="item" data-name="حمام محشي" data-price="180">
+            <span class="txt"><span class="nm">حمام محشي</span><span class="ds">محشي رز وفريك</span></span>
+            <span class="pr">١٨٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف حمام محشي">+</button>
+          </div>
+          <div class="item" data-name="طاجن عكاوي" data-price="140">
+            <span class="txt"><span class="nm">طاجن عكاوي</span><span class="ds">على نار هادية من العصر</span></span>
+            <span class="pr">١٤٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف طاجن عكاوي">+</button>
+          </div>
+          <div class="item" data-name="كوارع" data-price="150">
+            <span class="txt"><span class="nm">كوارع</span><span class="ds">بالثوم والليمون</span></span>
+            <span class="pr">١٥٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف كوارع">+</button>
+          </div>
+          <div class="item" data-name="شاي بالنعناع بعد العشا" data-price="20">
+            <span class="txt"><span class="nm">شاي بالنعناع</span><span class="ds">بعد العشا، على القعدة</span></span>
+            <span class="pr">٢٠<small>ج</small></span>
+            <button class="add" type="button" aria-label="أضف شاي">+</button>
+          </div>
+        </div>
+        <div class="menu-note">
+          <b>ملاحظة:</b>
+          <span>الطلب على الترابيزة أو تيك أواي. اختار الأصناف، والإجمالي بيتحسب لوحده، وتبعت الطلب كامل في خطوة واحدة.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الباركود -->
+  <section class="qr-sec">
+    <div class="wrap">
+      <div class="sec-head print-hide">
+        <div class="kicker">المنيو على موبايلك</div>
+        <h2>المنيو على الترابيزة</h2>
+        <p>الكارت ده بيفتح المنيو والأسعار على الموبايل. امسح الكود وتلاقي الأصناف وأسعارها والطلب في نفس الصفحة.</p>
+      </div>
+
+      <div class="qr-card">
+        <div class="nm">سُفرة</div>
+        <div class="sb">امسح الكود · المنيو والأسعار</div>
+        <div class="qr-box" id="qrBox"></div>
+        <p class="hint">صوّر الكود بكاميرا الموبايل، واطلب من هنا على طول.</p>
+      </div>
+
+      <div class="qr-actions print-hide">
+        <button class="btn btn-ghost" type="button" id="printBtn">اطبع الكارت</button>
+        <a class="btn btn-ghost" href="#menu">ارجع للمنيو</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- المكان -->
+  <section class="visit-sec" id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">المكان والمواعيد</div>
+        <h2>فين وإمتى</h2>
+        <p>الحوش بيقعد ٣٦ واحد. الحجز مش إجباري، بس الخميس والجمعة بيبقى مليان.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="info">
+          <h4>المواعيد</h4>
+          <div class="hours-row"><span>كل يوم</span><span>٩:٠٠ ص – ٢:٠٠ ص</span></div>
+          <div class="hours-row"><span>الفطار</span><span>٩ ص – ١٢ م</span></div>
+          <div class="hours-row"><span>الغدا</span><span>١ م – ٥ م</span></div>
+          <div class="hours-row"><span>العشا</span><span>٨ م – ٢ ص</span></div>
+        </div>
+        <div class="info">
+          <h4>العنوان والتواصل</h4>
+          <p>شارع عبد الخالق ثروت، وسط البلد، القاهرة. الحوش في آخر الشارع، على اليمين، ورا البوابة الخشب.</p>
+          <div class="links">
+            <a class="btn btn-ghost" href="tel:+201227835540">اتصل: <span class="ph" dir="ltr">0122 783 5540</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/201227835540" target="_blank" rel="noopener">واتساب</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Abdel+Khalek+Tharwat+Street+Downtown+Cairo" target="_blank" rel="noopener">الخريطة</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">سُفرة</div>
+    <p>مطبخ مصري في حوش قديم · شارع عبد الخالق ثروت، وسط البلد، القاهرة · <a href="tel:+201227835540"><span class="ph" dir="ltr">0122 783 5540</span></a></p>
+    <p style="margin-top:8px">© ٢٠٢٦ سُفرة. الأسعار بتتغير مع السوق، والمنيو المكتوب على السبورة هو المعتمد.</p>
+  </div>
+</footer>
+
+<div class="bar-order" id="orderBar">
+  <div class="pill">
+    <div class="sum" id="sumText"><b>٠ صنف</b>لسه مختارتش حاجة</div>
+    <button class="go" type="button" id="goOrder">اطلب</button>
+    <button class="book2" type="button" id="goBook">احجز</button>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="الطلب والحجز">
+  <div class="grab"></div>
+  <div class="tabs" role="tablist">
+    <button type="button" id="tabOrder" role="tab" aria-selected="true" data-pane="paneOrder">اطلب</button>
+    <button type="button" id="tabBook" role="tab" aria-selected="false" data-pane="paneBook">احجز ترابيزة</button>
+  </div>
+
+  <div class="pane on" id="paneOrder">
+    <h3>طلبك</h3>
+    <p class="sub">اختار الأصناف، وبعدين ابعت الطلب على واتساب في خطوة واحدة.</p>
+    <div id="cartLines"></div>
+    <div class="total"><span>الإجمالي</span><b id="cartTotal">٠ ج</b></div>
+
+    <div class="field">
+      <label>الطلب إيه؟</label>
+      <div class="seg">
+        <label><input type="radio" name="otype" value="على الترابيزة" checked><span>على الترابيزة</span></label>
+        <label><input type="radio" name="otype" value="تيك أواي"><span>تيك أواي</span></label>
+      </div>
+    </div>
+    <div class="field" id="tableField">
+      <label for="fTable">رقم الترابيزة</label>
+      <select id="fTable">
+        <option>١</option><option>٢</option><option>٣</option><option>٤</option><option>٥</option>
+        <option>٦</option><option>٧</option><option>٨</option><option>٩</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="oName">الاسم</label><input id="oName" type="text" placeholder="اسمك"></div>
+      <div class="field"><label for="oPhone">الموبايل</label><input id="oPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div class="field">
+      <label for="oTime">الطلب يجي إمتى؟</label>
+      <select id="oTime">
+        <option>حالًا</option><option>بعد ١٥ دقيقة</option><option>بعد ٣٠ دقيقة</option><option>بعد ساعة</option>
+      </select>
+    </div>
+    <div class="field"><label for="oNote">ملاحظات (اختياري)</label><textarea id="oNote" placeholder="مثال: شطة على الجنب، أو مفيش بصل"></textarea></div>
+    <p class="err" id="orderErr" role="alert"></p>
+    <button class="send" type="button" id="sendOrder">ابعت الطلب على واتساب</button>
+    <p class="fine">الطلب بيوصلنا على واتساب، وبنأكد معاك قبل ما نبدأ نطبخ.</p>
+    <div class="after" id="orderAfter">فتحنا واتساب في تاب جديد. ابعت الرسالة اللي اتكتبت، وهنرد عليك بتأكيد الطلب.</div>
+  </div>
+
+  <div class="pane" id="paneBook">
+    <h3>حجز ترابيزة</h3>
+    <p class="sub">الحوش فيه ٩ ترابيزات، كل واحدة بتقعد ٤. الحجز بيتأكد على واتساب.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="bParty">عدد الأفراد</label>
+        <select id="bParty"><option>٢</option><option>٣</option><option selected>٤</option><option>٥</option><option>٦</option><option>٨</option><option>أكتر من ٨</option></select>
+      </div>
+      <div class="field">
+        <label for="bDay">اليوم</label>
+        <select id="bDay"><option>النهاردة</option><option>بكرة</option><option>بعد بكرة</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="bTime">الوقت</label>
+      <select id="bTime">
+        <option>٩ الصبح</option><option>١١ الصبح</option><option>١ الضهر</option><option>٣ العصر</option>
+        <option>٦ المغرب</option><option>٨ بالليل</option><option>١٠ بالليل</option><option>١٢ بعد نص الليل</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="bName">الاسم</label><input id="bName" type="text" placeholder="اسمك"></div>
+      <div class="field"><label for="bPhone">الموبايل</label><input id="bPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div class="field"><label for="bNote">ملاحظات (اختياري)</label><textarea id="bNote" placeholder="مثال: عايزين ترابيزة على الجنب"></textarea></div>
+    <p class="err" id="bookErr" role="alert"></p>
+    <button class="send" type="button" id="sendBook">ابعت الحجز على واتساب</button>
+    <p class="fine">بنحجز لك الترابيزة ٣٠ دقيقة بعد المعاد. لو اتأخرت، كلمنا.</p>
+    <div class="after" id="bookAfter">فتحنا واتساب في تاب جديد. ابعت الرسالة، وهنرد عليك بتأكيد الترابيزة.</div>
+  </div>
+</aside>
+
+<style>html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+<script src="qr.js"></script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var WA='201227835540';
+
+  /* ============ المشهد ============ */
+  var wrap=$('#hall');
+  var caps=[$('#cap0'),$('#cap1'),$('#cap2'),$('#cap3')];
+  var tables=$$('.t',wrap), lamps=$$('.lamp',wrap);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ramp(v,a,b){return Math.max(0,Math.min(1,(v-a)/(b-a)))}
+  var ticking=false;
+  function paintStage(){
+    ticking=false;
+    var r=wrap.getBoundingClientRect();
+    var total=wrap.offsetHeight-window.innerHeight;
+    var p=total>0?(-r.top)/total:1;
+    p=Math.max(0,Math.min(1,p));
+    wrap.style.setProperty('--p',p.toFixed(4));
+    wrap.style.setProperty('--wall',ramp(p,0,.16).toFixed(3));
+    wrap.style.setProperty('--floor',ramp(p,0,.12).toFixed(3));
+    wrap.style.setProperty('--lamp',ramp(p,.56,.84).toFixed(3));
+    tables.forEach(function(t,i){
+      var a=.24+i*.08,o=ramp(p,a,a+.16);
+      t.style.opacity=o.toFixed(3);
+      t.style.transform='translateY('+((1-o)*26).toFixed(1)+'px)';
+    });
+    lamps.forEach(function(l,i){
+      var a=.56+i*.07,o=ramp(p,a,a+.14);
+      l.style.opacity=o.toFixed(3);
+    });
+    var win=[[-1,.10],[.10,.36],[.36,.62],[.62,1.2]];
+    caps.forEach(function(c,i){
+      var s=win[i][0],e=win[i][1];
+      var o=Math.max(0,Math.min(ramp(p,s,s+.07),1-ramp(p,e-.07,e)));
+      c.style.opacity=o.toFixed(3);
+      c.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)';
+      c.style.pointerEvents=o>.5?'auto':'none';
+    });
+  }
+  if(!reduce){
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(paintStage)}},{passive:true});
+    window.addEventListener('resize',paintStage);
+    paintStage();
+  }
+
+  /* ============ أرقام ============ */
+  function plural(n){
+    if(n===1) return 'صنف واحد';
+    if(n===2) return 'صنفين';
+    if(n<=10) return ar(n)+' أصناف';
+    return ar(n)+' صنف';
+  }
+  function ar(n){
+    var s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
+    return s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});
+  }
+
+  /* ============ السلة ============ */
+  var cart=new Map();
+  function count(){var n=0;cart.forEach(function(v){n+=v.qty});return n}
+  function total(){var t=0;cart.forEach(function(v){t+=v.qty*v.price});return t}
+
+  $$('.item').forEach(function(el){
+    var name=el.getAttribute('data-name'), price=+el.getAttribute('data-price');
+    var btn=el.querySelector('.add');
+    btn.addEventListener('click',function(){
+      var cur=cart.get(name)||{price:price,qty:0};
+      cur.qty++; cart.set(name,cur); renderCart();
+      btn.classList.add('done');
+      setTimeout(function(){btn.classList.remove('done')},450);
+    });
+  });
+
+  var sheetOpen=false;
+  function renderCart(){
+    var n=count(), t=total();
+    $('#sumText').innerHTML=n?('<b>'+plural(n)+' · '+ar(t)+' ج</b>جاهز تبعت الطلب'):'<b>٠ صنف</b>لسه مختارتش حاجة';
+    $('#orderBar').classList.toggle('on', n>0 && !sheetOpen);
+    $('#cartTotal').textContent=ar(t)+' ج';
+    var box=$('#cartLines');
+    if(!n){
+      box.innerHTML='<p class="empty">لسه مختارتش حاجة. اقفل الشيت واختار من المنيو.</p>';
+      return;
+    }
+    var html='';
+    cart.forEach(function(v,k){
+      html+='<div class="line"><div class="ln">'+k+'<small>'+ar(v.price)+' ج × '+ar(v.qty)+'</small></div>'+
+        '<div class="rt"><div class="qty">'+
+        '<button type="button" data-act="inc" data-name="'+k+'" aria-label="زود">+</button>'+
+        '<span>'+ar(v.qty)+'</span>'+
+        '<button type="button" data-act="dec" data-name="'+k+'" aria-label="قلل">−</button>'+
+        '</div></div></div>';
+    });
+    box.innerHTML=html;
+  }
+  $('#cartLines').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var name=b.getAttribute('data-name'), v=cart.get(name); if(!v) return;
+    if(b.getAttribute('data-act')==='inc') v.qty++;
+    else { v.qty--; if(v.qty<=0) cart.delete(name); }
+    renderCart();
+  });
+
+  /* ============ الشيت ============ */
+  var sheet=$('#sheet'), back=$('#backdrop');
+  function openSheet(pane){
+    sheetOpen=true;
+    sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+    back.classList.add('on');
+    document.body.style.overflow='hidden';
+    $('#orderBar').classList.remove('on');
+    if(pane) selectTab(pane);
+  }
+  function closeSheet(){
+    sheetOpen=false;
+    sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+    back.classList.remove('on');
+    document.body.style.overflow='';
+    renderCart();
+  }
+  function selectTab(pane){
+    $$('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-pane')===pane?'true':'false'); });
+    $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id===pane); });
+    sheet.scrollTop=0;
+  }
+  $$('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){ selectTab(b.getAttribute('data-pane')); });
+  });
+  back.addEventListener('click',closeSheet);
+  $('#goOrder').addEventListener('click',function(){ openSheet('paneOrder'); });
+  $('#goBook').addEventListener('click',function(){ openSheet('paneBook'); });
+  $('#topBook').addEventListener('click',function(){ openSheet('paneBook'); });
+  $('#heroBook').addEventListener('click',function(){ openSheet('paneBook'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && sheetOpen) closeSheet(); });
+
+  /* ============ واتساب ============ */
+  function sendWA(lines){
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  }
+  function phoneOK(v){ return v.replace(/\D/g,'').length>=8; }
+
+  $('#sendOrder').addEventListener('click',function(){
+    var err=$('#orderErr'); err.textContent='';
+    if(!count()){ err.textContent='اختار صنف واحد على الأقل من المنيو.'; return; }
+    var name=$('#oName').value.trim(), phone=$('#oPhone').value.trim();
+    if(name.length<2){ err.textContent='اكتب اسمك.'; $('#oName').focus(); return; }
+    if(!phoneOK(phone)){ err.textContent='اكتب رقم موبايل صح.'; $('#oPhone').focus(); return; }
+
+    var type=document.querySelector('input[name="otype"]:checked').value;
+    var lines=['طلب من موقع سُفرة','النوع: '+type+(type==='على الترابيزة'?' — ترابيزة '+$('#fTable').value:''),''];
+    cart.forEach(function(v,k){ lines.push(ar(v.qty)+' × '+k+' — '+ar(v.qty*v.price)+' ج'); });
+    lines.push('','الإجمالي: '+ar(total())+' ج','الاسم: '+name,'الموبايل: '+phone,'الوقت: '+$('#oTime').value);
+    var note=$('#oNote').value.trim(); if(note) lines.push('ملاحظات: '+note);
+    sendWA(lines);
+    $('#orderAfter').classList.add('on');
+  });
+
+  $('#sendBook').addEventListener('click',function(){
+    var err=$('#bookErr'); err.textContent='';
+    var name=$('#bName').value.trim(), phone=$('#bPhone').value.trim();
+    if(name.length<2){ err.textContent='اكتب اسمك.'; $('#bName').focus(); return; }
+    if(!phoneOK(phone)){ err.textContent='اكتب رقم موبايل صح.'; $('#bPhone').focus(); return; }
+    var lines=['حجز ترابيزة — سُفرة','عدد الأفراد: '+$('#bParty').value,'اليوم: '+$('#bDay').value,'الوقت: '+$('#bTime').value,'الاسم: '+name,'الموبايل: '+phone];
+    var note=$('#bNote').value.trim(); if(note) lines.push('ملاحظات: '+note);
+    sendWA(lines);
+    $('#bookAfter').classList.add('on');
+  });
+
+  /* نوع الطلب يخفي/يظهر رقم الترابيزة */
+  $$('input[name="otype"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      $('#tableField').style.display = r.value==='على الترابيزة' && r.checked ? '' : 'none';
+    });
+  });
+
+  /* ============ الباركود ============ */
+  try{
+    if(window.QrCreator){
+      QrCreator.render({text:location.href, radius:.45, ecLevel:'M', fill:'#171310', background:'#ffffff', size:196}, document.getElementById('qrBox'));
+    }
+  }catch(e){}
+  $('#printBtn').addEventListener('click',function(){ window.print(); });
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
