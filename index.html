@@ -6,6 +6,8 @@
 <title>سُفرة — مطبخ مصري في حوش قديم، وسط البلد</title>
 <meta name="description" content="سُفرة: مطبخ مصري في حوش قديم في وسط البلد. المنيو بالأسعار، طلب على الترابيزة أو تيك أواي، وحجز ترابيزة من غير مكالمات.">
 <meta name="theme-color" content="#120f0b">
+<link rel="preload" as="image" href="img/foul.webp?v=3" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/koshary.webp?v=3" type="image/webp" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120f0b'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23dfa63e' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23dfa63e'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Lalezar';src:url('fonts/Lalezar-arabic-400.woff2?v=2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
@@ -123,6 +125,9 @@ section{padding:54px 0}
 .photo{border-radius:var(--r);overflow:hidden;margin-bottom:6px;background:var(--card);position:relative}
 .photo picture{display:block}
 .photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.96)}
+.photo.lqip{background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo--foul{background-image:url("data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBACdASoYAA4APtFUpEuoJKOhsAgBABoJZgCdMoADEB19WF2EmGBkPxNiFoAA+/TkAetf6JsR5Yh6qnFJSzF06asRCEECIiFcE33KxOZ3yKtOWCDlYIlpR0b5we8upHeuCKmTdZXqleU+YTJDRgPoiBLbBQDddxXOch/hvNjNZ8CKOhqr3Qj41/czrHiq6j/Lv16p4bn7H5mGYdCfOsxBOP/rr1KaFgAAAA==")}
+.photo--koshary{background-image:url("data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAQBQCdASoYAA4APtFUo0uoJKMhsAgBABoJbACdMoMYJn/slEDHsXPCKIKp9Lvj7bEAAPKnsL/evEbOxGJObubUSMcNTPiaU31OB8OEUwguqjGjk56Ou1sLd08fMa9VSU0wDXxSLilTcfvNOMClewHSAoNKx3FvqlYzeQO97MbOWkm+9UWCM38+TbUtMGBBnfJVpVVmQxU/WN4OodLtvlaKg0aVHzLdDoE4/hGURAz8A0P9gQXV6r9ZbwlAdKJwE+SCAAAA")}
 .photo .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(18,15,11,.82);color:var(--cream);font-size:.78rem;padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
 .items{display:grid}
 .item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -309,8 +314,8 @@ footer p a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
       </div>
 
       <div class="group">
-        <div class="photo">
-          <picture><source srcset="img/foul.webp?v=2" type="image/webp"><img src="img/foul.jpg?v=2" width="1000" height="562" alt="سفرة فطار: حمص وبابا غنوج ومحمرة وعيش بلدي" decoding="async" fetchpriority="low"></picture>
+        <div class="photo lqip photo--foul">
+          <picture><source srcset="img/foul.webp?v=3" type="image/webp"><img src="img/foul.jpg?v=3" width="720" height="405" alt="سفرة فطار: حمص وبابا غنوج ومحمرة وعيش بلدي" loading="eager" decoding="async" fetchpriority="high"></picture>
           <span class="tag">فطار لحد ١٢ الضهر</span>
         </div>
         <div class="g-head"><h3>الفطار</h3><span class="time">٩ ص – ١٢ م</span></div>
@@ -349,8 +354,8 @@ footer p a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
       </div>
 
       <div class="group">
-        <div class="photo">
-          <picture><source srcset="img/koshary.webp?v=2" type="image/webp"><img src="img/koshary.jpg?v=2" width="1000" height="562" alt="طبق مشويات مع رز وعيش وسلطة وشاي" decoding="async" fetchpriority="low"></picture>
+        <div class="photo lqip photo--koshary">
+          <picture><source srcset="img/koshary.webp?v=3" type="image/webp"><img src="img/koshary.jpg?v=3" width="720" height="405" alt="طبق مشويات مع رز وعيش وسلطة وشاي" loading="eager" decoding="async" fetchpriority="high"></picture>
           <span class="tag">غدا من ١ لـ ٥</span>
         </div>
         <div class="g-head"><h3>الغدا</h3><span class="time">١ م – ٥ م</span></div>
