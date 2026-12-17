@@ -121,6 +121,7 @@ section{padding:54px 0}
 .g-head h3{font-size:2rem;line-height:1}
 .g-head .time{font-size:.78rem;color:var(--brass);border:1px solid rgba(223,166,62,.35);padding:5px 11px;border-radius:999px;white-space:nowrap}
 .photo{border-radius:var(--r);overflow:hidden;margin-bottom:6px;background:var(--card);position:relative}
+.photo picture{display:block}
 .photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.96)}
 .photo .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(18,15,11,.82);color:var(--cream);font-size:.78rem;padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
 .items{display:grid}
@@ -309,7 +310,7 @@ footer p a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
 
       <div class="group">
         <div class="photo">
-          <img src="img/foul.webp?v=2" width="1000" height="562" alt="سفرة فطار: حمص وبابا غنوج ومحمرة وعيش بلدي" decoding="async" fetchpriority="low">
+          <picture><source srcset="img/foul.webp?v=2" type="image/webp"><img src="img/foul.jpg?v=2" width="1000" height="562" alt="سفرة فطار: حمص وبابا غنوج ومحمرة وعيش بلدي" decoding="async" fetchpriority="low"></picture>
           <span class="tag">فطار لحد ١٢ الضهر</span>
         </div>
         <div class="g-head"><h3>الفطار</h3><span class="time">٩ ص – ١٢ م</span></div>
@@ -349,7 +350,7 @@ footer p a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
 
       <div class="group">
         <div class="photo">
-          <img src="img/koshary.webp?v=2" width="1000" height="562" alt="طبق مشويات مع رز وعيش وسلطة وشاي" decoding="async" fetchpriority="low">
+          <picture><source srcset="img/koshary.webp?v=2" type="image/webp"><img src="img/koshary.jpg?v=2" width="1000" height="562" alt="طبق مشويات مع رز وعيش وسلطة وشاي" decoding="async" fetchpriority="low"></picture>
           <span class="tag">غدا من ١ لـ ٥</span>
         </div>
         <div class="g-head"><h3>الغدا</h3><span class="time">١ م – ٥ م</span></div>
