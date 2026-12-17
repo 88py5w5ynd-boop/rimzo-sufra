@@ -611,7 +611,7 @@ footer p a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
     var win=[[-1,.10],[.10,.36],[.36,.62],[.62,1.2]];
     caps.forEach(function(c,i){
       var s=win[i][0],e=win[i][1];
-      var o=Math.max(0,Math.min(ramp(p,s,s+.07),1-ramp(p,e-.07,e)));
+      var o=Math.max(0,Math.min(ramp(p,s,s+.004),1-ramp(p,e-.004,e)));
       c.style.opacity=o.toFixed(3);
       c.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)';
       c.style.pointerEvents=o>.5?'auto':'none';
