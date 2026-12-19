@@ -9,6 +9,10 @@ window.ADMIN_CFG = {
    "name": "المنيو"
   },
   {
+   "id": "cats",
+   "name": "الأقسام"
+  },
+  {
    "id": "offers",
    "name": "العروض"
   },
@@ -23,6 +27,18 @@ window.ADMIN_CFG = {
   {
    "id": "images",
    "name": "الصور"
+  },
+  {
+   "id": "bookings",
+   "name": "الحجوزات"
+  },
+  {
+   "id": "orders",
+   "name": "الطلبات"
+  },
+  {
+   "id": "reviews",
+   "name": "آراء العملاء"
   },
   {
    "id": "data",
@@ -845,7 +861,7 @@ window.ADMIN_CFG = {
   }
   function go(tab) {
     TAB = tab; renderTabs();
-    ({ items: viewItems, cats: viewCats, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, images: viewImages, data: viewData }[tab] || viewItems)();
+    ({ items: viewItems, cats: viewCats, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, images: viewImages, data: viewData, bookings: viewBookings, orders: viewOrders, reviews: viewReviews }[tab] || viewItems)();
   }
 
   /* ---------- sheet ---------- */
@@ -1103,13 +1119,15 @@ window.ADMIN_CFG = {
 
   /* ---------- texts ---------- */
   var GROUP_AR = { 'meta': 'عنوان الصفحة ووصفها', 'top': 'أعلى الصفحة والفوتر', 'header-hdr': 'الهيدر والقائمة', 'footer-foot': 'الفوتر' };
+  var PREFIX_GROUP = { 't.nav': 'القائمة', 't.top': 'الشريط العلوي', 't.hero': 'أول الصفحة', 't.strip': 'شريط الميزات', 't.today': 'النهارده في المطبخ', 't.menu': 'المنيو', 't.story': 'الحوش والحكاية', 't.gal': 'المعرض', 't.rev': 'آراء العملاء', 't.visit': 'العنوان والمواعيد', 't.reserve': 'الحجز', 't.order': 'الطلب', 't.dish': 'صفحة الطبق', 't.cart': 'السلة', 't.footer': 'الفوتر', 't.ui': 'أزرار وكلمات قصيرة', 't.meta': 'عنوان الصفحة ووصفها' };
+  function groupOf(k) { var m = k.split('.'); return PREFIX_GROUP[m[0] + '.' + m[1]] || 'نصوص الصفحة'; }
   function viewTexts() {
     var texts = D.texts || {};
     var labels = CFG.textLabels || {};
     var keys = Object.keys(texts);
     var groups = {};
     keys.forEach(function (k) {
-      var g = (labels[k] && labels[k].g) || 'نصوص الصفحة';
+      var g = (labels[k] && labels[k].g) || groupOf(k);
       g = GROUP_AR[g] || (g.indexOf('section-') === 0 ? 'قسم: ' + g.slice(8) : (g === 'top' ? 'أعلى الصفحة والفوتر' : g));
       (groups[g] = groups[g] || []).push(k);
     });
@@ -1122,7 +1140,7 @@ window.ADMIN_CFG = {
       ks.forEach(function (k) {
         var v = texts[k] || '';
         var long = v.length > 60 || v.indexOf('\n') > -1;
-        html += '<div class="field"><label for="tx_' + k.replace(/\./g, '_') + '">' + esc((labels[k] && labels[k].l) || k) + '</label>' +
+        html += '<div class="field"><label for="tx_' + k.replace(/\./g, '_') + '">' + esc((labels[k] && labels[k].l) || String(texts[k] || '').slice(0, 40) || k) + '</label>' +
           (long ? '<textarea id="tx_' + k.replace(/\./g, '_') + '" rows="2" data-k="' + esc(k) + '">' + esc(v) + '</textarea>'
                 : '<input id="tx_' + k.replace(/\./g, '_') + '" type="text" data-k="' + esc(k) + '" value="' + esc(v) + '">') + '</div>';
       });
@@ -1201,4 +1219,79 @@ window.ADMIN_CFG = {
       D = clone(BASE); persist(true); go('items'); toast('رجعت للبيانات الأصلية');
     };
   }
+
+  /* ---------- الحجوزات ---------- */
+  function viewBookings() {
+    $('#view').innerHTML = '<div class="card"><h3 class="h3">حجوزات الترابيزة</h3>' +
+      '<p class="muted">كل حجز بيدخل هنا أول ما الزبون يبعته من صفحة «احجز ترابيزة»، وبيتبعت على واتساب كمان.</p>' +
+      '<div id="bkList"><p class="muted">بنحمّل…</p></div></div>';
+    window.Cloud.query('sufra_bookings', 'select=*&order=created_at.desc&limit=200').then(function (rows) {
+      if (!rows || !rows.length) { $('#bkList').innerHTML = '<div class="empty">مفيش حجوزات لسه.</div>'; return; }
+      $('#bkList').innerHTML = rows.map(function (r) {
+        var wa = 'https://wa.me/?text=' + encodeURIComponent('حجز سُفرة: ' + (r.name || '') + ' — ' + (r.day || '') + ' ' + (r.at_time || ''));
+        return '<div class="row-item"><div class="row-main"><b>' + esc(r.name || '') + ' · ' + esc(r.people || '') + ' أفراد</b>' +
+          '<div class="row-meta">' + esc(r.day || '') + ' · ' + esc(r.at_time || '') + (r.occasion ? ' · ' + esc(r.occasion) : '') +
+          ' · <span dir="ltr">' + esc(r.phone || '') + '</span>' + (r.note ? ' · ' + esc(r.note) : '') + (r.status === 'done' ? ' · تم' : '') + '</div></div>' +
+          '<div class="row-acts"><a class="btn btn--sm btn--ghost" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
+          (r.status === 'done' ? '' : '<button class="btn btn--sm" type="button" data-done="' + esc(r.id) + '">تم</button>') + '</div></div>';
+      }).join('');
+      $$('[data-done]').forEach(function (b) {
+        b.onclick = function () {
+          window.Cloud.patch('sufra_bookings', b.getAttribute('data-done'), { status: 'done' })
+            .then(function () { toast('اتعلّم كتم'); viewBookings(); })
+            .catch(function (e) { toast('مش اتحفظ: ' + e.message, true); });
+        };
+      });
+    }).catch(function (e) { $('#bkList').innerHTML = '<div class="empty">مش قادر يجيب الحجوزات: ' + esc(e.message) + '</div>'; });
+  }
+
+  /* ---------- الطلبات ---------- */
+  function viewOrders() {
+    $('#view').innerHTML = '<div class="card"><h3 class="h3">طلبات المنيو</h3>' +
+      '<p class="muted">الطلبات اللي جاية من صفحة الطلب، بالأسعار والإجمالي.</p>' +
+      '<div id="orList"><p class="muted">بنحمّل…</p></div></div>';
+    window.Cloud.query('sufra_orders', 'select=*&order=created_at.desc&limit=200').then(function (rows) {
+      if (!rows || !rows.length) { $('#orList').innerHTML = '<div class="empty">مفيش طلبات لسه.</div>'; return; }
+      $('#orList').innerHTML = rows.map(function (r) {
+        var its = Array.isArray(r.items) ? r.items : [];
+        return '<div class="row-item"><div class="row-main"><b>' + esc(r.name || '') + ' · ' + esc(r.total || 0) + ' ج.م</b>' +
+          '<div class="row-meta">' + esc(r.kind || '') + (r.pick_time ? ' · ' + esc(r.pick_time) : '') + ' · <span dir="ltr">' + esc(r.phone || '') + '</span>' +
+          (r.address ? ' · ' + esc(r.address) : '') + (r.status === 'done' ? ' · تم' : '') + '</div>' +
+          '<div class="row-meta">' + its.map(function (i) { return esc(i.name) + (i.size ? ' (' + esc(i.size) + ')' : '') + ' ×' + esc(i.qty); }).join(' · ') + '</div></div>' +
+          '<div class="row-acts">' + (r.status === 'done' ? '' : '<button class="btn btn--sm" type="button" data-done="' + esc(r.id) + '">تم</button>') + '</div></div>';
+      }).join('');
+      $$('[data-done]').forEach(function (b) {
+        b.onclick = function () {
+          window.Cloud.patch('sufra_orders', b.getAttribute('data-done'), { status: 'done' })
+            .then(function () { toast('اتعلّم كتم'); viewOrders(); })
+            .catch(function (e) { toast('مش اتحفظ: ' + e.message, true); });
+        };
+      });
+    }).catch(function (e) { $('#orList').innerHTML = '<div class="empty">مش قادر يجيب الطلبات: ' + esc(e.message) + '</div>'; });
+  }
+
+  /* ---------- آراء العملاء ---------- */
+  function viewReviews() {
+    D.reviews = D.reviews || [];
+    var html = '<div class="bar"><button class="btn" id="addRv" type="button">+ رأي جديد</button><span class="muted">' + D.reviews.length + ' رأي</span></div>';
+    html += D.reviews.map(function (r, i) {
+      return '<div class="card"><div class="field"><label>الاسم</label><input class="inp" data-rv-n="' + i + '" value="' + esc(r.n || '') + '"></div>' +
+        '<div class="field"><label>الكلام</label><textarea class="inp" rows="2" data-rv-t="' + i + '">' + esc(r.t || '') + '</textarea></div>' +
+        '<div class="field"><label>النجوم (١-٥)</label><input class="inp" type="number" min="1" max="5" data-rv-s="' + i + '" value="' + esc(r.s || 5) + '"></div>' +
+        '<button class="btn btn--sm btn--danger" type="button" data-rv-del="' + i + '">امسح</button></div>';
+    }).join('');
+    html += '<div class="savebar"><button class="btn btn--block" id="saveRv" type="button">حفظ الآراء ونشرها</button></div>';
+    $('#view').innerHTML = html;
+    $('#addRv').onclick = function () { D.reviews.push({ n: '', t: '', s: 5 }); persist(); viewReviews(); };
+    $$('[data-rv-del]').forEach(function (b) {
+      b.onclick = function () { D.reviews.splice(Number(b.getAttribute('data-rv-del')), 1); persist(); viewReviews(); };
+    });
+    $('#saveRv').onclick = function () {
+      $$('#view [data-rv-n]').forEach(function (el) { D.reviews[Number(el.getAttribute('data-rv-n'))].n = el.value; });
+      $$('#view [data-rv-t]').forEach(function (el) { D.reviews[Number(el.getAttribute('data-rv-t'))].t = el.value; });
+      $$('#view [data-rv-s]').forEach(function (el) { D.reviews[Number(el.getAttribute('data-rv-s'))].s = Math.max(1, Math.min(5, Number(el.value) || 5)); });
+      persist(true); toast('الآراء اتحفظت واتنشرت');
+    };
+  }
+
 })();

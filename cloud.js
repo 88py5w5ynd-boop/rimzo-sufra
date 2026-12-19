@@ -102,6 +102,22 @@
         });
       });
     },
+    query: function (table, qs) {
+      return withToken(function (t) {
+        return fetch(SUPA + '/rest/v1/' + table + '?' + qs, { headers: { apikey: ANON, Authorization: 'Bearer ' + t } })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j && j.message) throw new Error(j.message); return j; });
+      });
+    },
+    patch: function (table, id, body) {
+      return withToken(function (t) {
+        return fetch(SUPA + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), {
+          method: 'PATCH',
+          headers: { apikey: ANON, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(body)
+        }).then(function (r) { if (!r.ok) return r.text().then(function (x) { throw new Error(x.slice(0, 120)); }); });
+      });
+    },
     upload: function (file) {
       return new Promise(function (res, rej) {
         var img = new Image();
